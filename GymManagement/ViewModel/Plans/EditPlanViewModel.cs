@@ -1,11 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace GymManagement.ViewModel
+namespace GymManagement.ViewModel.Plans
 {
     public class EditPlanViewModel
     {
         //public int Id { get; set; }
-        [Display(Name = "Name" )]
+        [Display(Name = "Name" )]  
         public string PlanName { get; set; }
         [Required(ErrorMessage = "Description is required")]
         [StringLength(200, MinimumLength = 5, ErrorMessage = "Description Length Between 5 And 200")]

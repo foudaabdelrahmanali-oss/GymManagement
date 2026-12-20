@@ -1,16 +1,36 @@
-﻿@using GymManagement.Entities
-
-@model IEnumerable<GymManagement.ViewModel.PlanViewModel>
+﻿@model IEnumerable<PlanViewModel>
+@using GymManagement.Entities
+@* @model GymManagement.ViewModel.Plans.EditPlanViewModel
+ *@@* @model IEnumerable<GymManagement.ViewModel.PlanViewModel> *@
 
 @{
     ViewData["Title"] = "Plans";
     Layout = "_Layout";
 }
+@if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
+{
+<div class="toasts" role="status" aria-live="polite">
+
+    // if SuccessMessage is not null
+        @if (TempData["SuccessMessage"] is not null)
+        {
+            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+
+        }
+        // if ErrorMessage is not null
+        @if (TempData["ErrorMessage"] is not null)
+        {
+            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
+        }
+        
+
+</div>
+
+}
 
 
 
 
-            <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
             <main class="content">
 
                 <div class="page-head">
@@ -29,9 +49,7 @@
                  
                 @if(!Model.Any())
                     {
-                    <!-- BACKEND: EMPTY STATE → show this INSTEAD of the cards when there are no plans. -->
-                    <!-- It's visible here only so you can see the design. -->
-                    <div class="card-r empty" style="margin-top:22px">
+                     <div class="card-r empty" style="margin-top:22px">
                         <div class="empty-icon"><i class="bi bi-tags"></i></div>
                         <h3>No plans found</h3>
                     </div>
